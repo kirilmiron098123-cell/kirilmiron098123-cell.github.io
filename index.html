@@ -1,725 +1,578 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="AI Automation Developer. Разработка AI-ботов, Telegram-ассистентов и автоматизация бизнес-процессов с помощью n8n.">
-<meta name="theme-color" content="#09090f">
-<title>AI Automation Developer | n8n & AI</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI Automation Developer. Telegram-боты, AI-ассистенты и автоматизация бизнес-процессов с помощью n8n.">
+  <meta name="theme-color" content="#f5f5f2">
+  <title>AI Automation Developer — Автоматизация бизнес-процессов</title>
+  <style>
+    :root {
+      --bg: #f5f5f2;
+      --paper: #ffffff;
+      --ink: #171916;
+      --muted: #656a63;
+      --line: #d9ddd5;
+      --accent: #315d4b;
+      --accent-dark: #244637;
+      --soft: #e9eee9;
+      --max: 1160px;
+    }
 
-<style>
-:root {
-  --bg: #09090f;
-  --surface: #12111b;
-  --surface2: #191725;
-  --border: #292637;
-  --text: #f4f3fa;
-  --muted: #aaa7b8;
-  --purple: #9b75ff;
-  --blue: #65c9ff;
-  --gradient: linear-gradient(100deg,#a987ff,#65c9ff);
-}
+    * { box-sizing: border-box; }
+    html { scroll-behavior: auto; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .container { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
 
-* { margin:0; padding:0; box-sizing:border-box; }
-html { scroll-behavior:smooth; }
-body {
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
-  line-height:1.65;
-}
-a { color:inherit; }
-.container { width:min(1120px,90%); margin:auto; }
+    .site-header {
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    .brand {
+      color: var(--ink);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -.3px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .brand span { color: var(--accent); }
+    .nav-right, .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+    .nav-links a {
+      color: var(--muted);
+      font-size: 13px;
+      text-decoration: none;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .lang-btn {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      padding: 8px 12px;
+      font: inherit;
+      font-size: 12px;
+      cursor: pointer;
+    }
 
-header {
-  position:sticky;
-  top:0;
-  z-index:10;
-  background:rgba(9,9,15,.92);
-  backdrop-filter:blur(15px);
-  border-bottom:1px solid var(--border);
-}
-nav {
-  min-height:76px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
-}
-.logo {
-  font-size:20px;
-  font-weight:800;
-  white-space:nowrap;
-}
-.logo span { color:var(--purple); }
-.nav-right {
-  display:flex;
-  align-items:center;
-  gap:22px;
-}
-.nav-links {
-  display:flex;
-  align-items:center;
-  gap:22px;
-}
-.nav-links a {
-  color:var(--muted);
-  text-decoration:none;
-  font-size:14px;
-  transition:.2s;
-}
-.nav-links a:hover { color:var(--purple); }
+    .hero {
+      padding: 112px 0 106px;
+      border-bottom: 1px solid var(--line);
+    }
+    .eyebrow {
+      margin: 0 0 22px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+    h1 {
+      max-width: 900px;
+      margin: 0;
+      font-size: clamp(42px, 6vw, 72px);
+      line-height: 1.08;
+      letter-spacing: -2.7px;
+      font-weight: 700;
+    }
+    .hero-copy {
+      max-width: 680px;
+      margin: 28px 0 30px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 22px;
+      background: var(--accent);
+      color: #fff;
+      border: 1px solid var(--accent);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .button:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
 
-.lang-btn {
-  border:1px solid var(--border);
-  background:var(--surface2);
-  color:white;
-  padding:8px 13px;
-  border-radius:8px;
-  cursor:pointer;
-  font-weight:bold;
-}
-.lang-btn:hover { border-color:var(--purple); }
+    section { padding: 82px 0; border-bottom: 1px solid var(--line); }
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(180px, .7fr) 1.3fr;
+      gap: 36px;
+      align-items: start;
+      margin-bottom: 38px;
+    }
+    .section-kicker {
+      margin: 8px 0 0;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+    h2 {
+      margin: 0;
+      font-size: clamp(30px, 4vw, 43px);
+      line-height: 1.16;
+      letter-spacing: -1.2px;
+    }
+    .section-intro {
+      max-width: 640px;
+      margin: 14px 0 0;
+      color: var(--muted);
+    }
 
-.hero {
-  padding:125px 0 110px;
-  text-align:center;
-  background:radial-gradient(ellipse at 50% 0%,#33205b 0%,#09090f 67%);
-}
-.tag {
-  display:inline-block;
-  border:1px solid #6444a5;
-  border-radius:30px;
-  padding:7px 17px;
-  color:#c5aaff;
-  font-size:12px;
-  letter-spacing:1px;
-  margin-bottom:25px;
-}
-h1 {
-  font-size:clamp(39px,7vw,72px);
-  line-height:1.12;
-  letter-spacing:-2px;
-}
-.gradient {
-  background:var(--gradient);
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-}
-.hero p {
-  color:var(--muted);
-  max-width:680px;
-  margin:25px auto;
-  font-size:17px;
-}
-.hero-note {
-  color:#c6adff;
-  font-size:13px;
-  margin-top:20px;
-}
-.btn {
-  display:inline-block;
-  background:#8255e9;
-  color:white;
-  text-decoration:none;
-  padding:13px 23px;
-  border-radius:9px;
-  font-weight:bold;
-  margin:7px;
-  transition:.25s;
-}
-.btn:hover {
-  background:#986fff;
-  transform:translateY(-3px);
-  box-shadow:0 8px 30px #8255e944;
-}
-.btn.secondary {
-  background:var(--surface2);
-  border:1px solid #39334d;
-}
-.btn.secondary:hover { border-color:var(--purple); }
+    .service-groups {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+    .service-group {
+      padding: 27px 28px 30px;
+      background: var(--paper);
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .service-group h3 {
+      margin: 0 0 18px;
+      font-size: 19px;
+      letter-spacing: -.3px;
+    }
+    .service-list { margin: 0; padding: 0; list-style: none; }
+    .service-list li { padding: 13px 0; border-top: 1px solid var(--line); }
+    .service-list strong { display: block; margin-bottom: 3px; font-size: 14px; }
+    .service-list span { display: block; color: var(--muted); font-size: 13px; line-height: 1.55; }
 
-section { padding:85px 0; }
-.section-title {
-  text-align:center;
-  font-size:34px;
-  margin-bottom:12px;
-}
-.section-desc {
-  text-align:center;
-  color:#92909f;
-  margin-bottom:42px;
-}
-.grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-  gap:20px;
-}
-.card {
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:15px;
-  padding:27px;
-  transition:.25s;
-}
-.card:hover {
-  border-color:#8057d7;
-  transform:translateY(-5px);
-}
-.icon { font-size:30px; margin-bottom:15px; }
-.card h3 { font-size:20px; margin-bottom:12px; }
-.card p { color:var(--muted); font-size:14px; }
-.card p + p { margin-top:15px; }
-.card strong { color:#eee; }
-.pills {
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin-top:18px;
-}
-.pill {
-  background:#211a32;
-  color:#c6adff;
-  border-radius:20px;
-  padding:5px 11px;
-  font-size:12px;
-}
-.project-type {
-  display:inline-block;
-  color:#c6adff;
-  background:#211a32;
-  border:1px solid #49356d;
-  padding:4px 10px;
-  border-radius:20px;
-  font-size:11px;
-  margin-bottom:15px;
-}
-.project-list {
-  list-style:none;
-  margin-top:10px;
-}
-.project-list li {
-  color:var(--muted);
-  font-size:14px;
-  margin:5px 0;
-}
-.project-list li::before {
-  content:"✓";
-  color:var(--purple);
-  margin-right:9px;
-}
-.about {
-  max-width:780px;
-  margin:auto;
-  text-align:center;
-  color:var(--muted);
-  font-size:16px;
-}
-.about strong { color:#eee; }
+    .projects { display: grid; gap: 30px; }
+    .project {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr);
+      background: var(--paper);
+      border: 1px solid var(--line);
+    }
+    .project:nth-child(even) .project-media { order: 2; }
+    .project-media {
+      padding: 18px;
+      background: #eceee9;
+      border-right: 1px solid var(--line);
+    }
+    .project:nth-child(even) .project-media {
+      border-right: 0;
+      border-left: 1px solid var(--line);
+    }
+    .project-media img {
+      width: 100%;
+      height: 100%;
+      min-height: 300px;
+      max-height: 460px;
+      object-fit: contain;
+      background: #fff;
+    }
+    .project-content { padding: 34px 34px 32px; }
+    .project-number {
+      margin: 0 0 13px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.3px;
+    }
+    .project-content h3 {
+      margin: 0 0 14px;
+      font-size: 27px;
+      line-height: 1.2;
+      letter-spacing: -.7px;
+    }
+    .project-content p { margin: 0 0 17px; color: var(--muted); font-size: 14px; }
+    .project-content h4 { margin: 22px 0 9px; font-size: 14px; }
+    .project-content ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 14px; }
+    .project-content li { margin: 6px 0; }
+    .project-note {
+      margin-top: 20px !important;
+      padding: 13px 15px;
+      background: var(--soft);
+      color: var(--ink) !important;
+      border-left: 3px solid var(--accent);
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 22px; }
+    .tags span {
+      padding: 5px 9px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 11px;
+    }
+    .project-gallery {
+      display: grid;
+      gap: 14px;
+    }
+    .gallery-caption { margin: 0; color: var(--muted); font-size: 12px; }
 
-.skill-card {
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:23px;
-  transition:.2s;
-}
-.skill-card:hover { border-color:var(--purple); }
-.skill-card h3 { margin-bottom:7px; }
-.skill-card p { color:var(--muted); font-size:14px; }
+    .workflow {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+    .workflow-step {
+      min-height: 175px;
+      padding: 22px;
+      background: var(--paper);
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .workflow-step b {
+      display: block;
+      margin-bottom: 24px;
+      color: var(--accent);
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+    .workflow-step h3 { margin: 0 0 8px; font-size: 16px; }
+    .workflow-step p { margin: 0; color: var(--muted); font-size: 13px; }
 
-.advantages {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:17px;
-}
-.advantage {
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:13px;
-  padding:23px;
-}
-.advantage .icon { font-size:25px; }
-.advantage h3 { margin-bottom:8px; font-size:18px; }
-.advantage p { color:var(--muted); font-size:14px; }
+    .contact-section { background: #e9eee9; border-bottom: 0; }
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 45px;
+      align-items: start;
+    }
+    .contact-layout p { max-width: 520px; color: var(--muted); }
+    .contact-list { display: grid; gap: 0; border-top: 1px solid #cbd4cc; }
+    .contact-list a {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 15px 0;
+      border-bottom: 1px solid #cbd4cc;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .contact-list a span:last-child { color: var(--accent); }
+    footer { padding: 22px 0; color: var(--muted); font-size: 12px; }
 
-.steps { max-width:760px; margin:auto; }
-.step {
-  padding:21px;
-  border-left:2px solid #8057d7;
-  margin-bottom:15px;
-  background:var(--surface);
-  border-radius:0 12px 12px 0;
-}
-.step h3 { margin-bottom:5px; }
-.step p { color:var(--muted); font-size:14px; }
-
-.price-box {
-  max-width:760px;
-  margin:auto;
-  padding:35px;
-  text-align:center;
-  background:linear-gradient(135deg,#171326,#11111a);
-  border:1px solid #48366d;
-  border-radius:16px;
-}
-.price-box h3 { font-size:23px; margin-bottom:12px; }
-.price-box p { color:var(--muted); }
-
-.contact {
-  text-align:center;
-  background:radial-gradient(ellipse at 50% 100%,#30204d,#09090f 70%);
-}
-.contact p {
-  color:var(--muted);
-  margin:12px auto 25px;
-}
-.contact-links {
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:12px;
-  margin-top:25px;
-}
-.contact-link {
-  display:inline-block;
-  padding:13px 20px;
-  border:1px solid var(--border);
-  border-radius:9px;
-  background:var(--surface);
-  color:white;
-  text-decoration:none;
-  transition:.2s;
-}
-.contact-link:hover {
-  border-color:var(--purple);
-  transform:translateY(-3px);
-}
-footer {
-  border-top:1px solid var(--border);
-  padding:25px;
-  text-align:center;
-  color:#777;
-  font-size:13px;
-}
-
-.reveal {
-  opacity:0;
-  transform:translateY(20px);
-  transition:opacity .65s ease,transform .65s ease;
-}
-.reveal.visible {
-  opacity:1;
-  transform:translateY(0);
-}
-
-@media(max-width:760px) {
-  nav {
-    flex-direction:column;
-    padding:16px 0;
-  }
-  .nav-right {
-    width:100%;
-    justify-content:center;
-    flex-wrap:wrap;
-  }
-  .nav-links {
-    gap:13px;
-    flex-wrap:wrap;
-    justify-content:center;
-  }
-  .nav-links a { font-size:12px; }
-  .hero { padding:85px 0; }
-  section { padding:65px 0; }
-  .section-title { font-size:29px; }
-}
-@media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
-    scroll-behavior:auto !important;
-    transition:none !important;
-  }
-  .reveal { opacity:1; transform:none; }
-}
-</style>
+    @media (max-width: 850px) {
+      .nav { align-items: flex-start; flex-direction: column; padding: 18px 0; gap: 14px; }
+      .nav-right { width: 100%; justify-content: space-between; }
+      .nav-links { flex-wrap: wrap; gap: 12px 18px; }
+      .section-head { grid-template-columns: 1fr; gap: 12px; }
+      .project { grid-template-columns: 1fr; }
+      .project:nth-child(even) .project-media { order: 0; }
+      .project-media, .project:nth-child(even) .project-media { border: 0; border-bottom: 1px solid var(--line); }
+      .workflow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .container { width: min(100% - 32px, var(--max)); }
+      .hero { padding: 78px 0 72px; }
+      h1 { letter-spacing: -1.7px; }
+      .hero-copy { font-size: 16px; }
+      section { padding: 62px 0; }
+      .service-groups, .contact-layout { grid-template-columns: 1fr; }
+      .project-content { padding: 25px 22px; }
+      .project-media { padding: 10px; }
+      .project-media img { min-height: 190px; }
+      .workflow { grid-template-columns: 1fr; }
+      .workflow-step { min-height: 0; }
+      .nav-links a { font-size: 12px; }
+    }
+  </style>
 </head>
-
 <body>
-
-<header>
-  <div class="container">
-    <nav>
-      <div class="logo">AI <span>Automation</span> Developer</div>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#">AI <span>Automation</span> Developer</a>
       <div class="nav-right">
-        <div class="nav-links">
+        <nav class="nav-links" aria-label="Main navigation">
           <a href="#services" data-ru="Услуги" data-en="Services">Услуги</a>
           <a href="#projects" data-ru="Проекты" data-en="Projects">Проекты</a>
-          <a href="#about" data-ru="Обо мне" data-en="About">Обо мне</a>
-          <a href="#skills" data-ru="Навыки" data-en="Skills">Навыки</a>
+          <a href="#process" data-ru="Этапы работы" data-en="Process">Этапы работы</a>
           <a href="#contact" data-ru="Контакты" data-en="Contact">Контакты</a>
+        </nav>
+        <button class="lang-btn" id="langBtn" type="button" aria-label="Switch language">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">AI AUTOMATION DEVELOPER</p>
+        <h1 data-ru="Автоматизация бизнес-процессов с помощью AI и n8n"
+            data-en="Business process automation with AI and n8n">
+          Автоматизация бизнес-процессов с помощью AI и n8n
+        </h1>
+        <p class="hero-copy"
+           data-ru="Разрабатываю Telegram-ботов, AI-ассистентов и автоматизации, которые сокращают рутинную работу и упрощают обработку заявок."
+           data-en="I develop Telegram bots, AI assistants and automations that reduce repetitive work and simplify lead processing.">
+          Разрабатываю Telegram-ботов, AI-ассистентов и автоматизации, которые сокращают рутинную работу и упрощают обработку заявок.
+        </p>
+        <a class="button" href="#contact" data-ru="Обсудить проект" data-en="Discuss a project">Обсудить проект</a>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker" data-ru="Направления работы" data-en="What I do">Направления работы</p>
+          <div>
+            <h2 data-ru="Услуги" data-en="Services">Услуги</h2>
+            <p class="section-intro"
+               data-ru="Настраиваю отдельные инструменты и связываю их в единые процессы — от первого обращения клиента до передачи данных в нужную систему."
+               data-en="I configure individual tools and connect them into complete workflows — from the first customer inquiry to transferring data into the right system.">
+              Настраиваю отдельные инструменты и связываю их в единые процессы — от первого обращения клиента до передачи данных в нужную систему.
+            </p>
+          </div>
         </div>
-        <button class="lang-btn" id="langBtn" type="button">EN</button>
-      </div>
-    </nav>
-  </div>
-</header>
 
-<main>
+        <div class="service-groups">
+          <article class="service-group">
+            <h3 data-ru="AI и Telegram" data-en="AI and Telegram">AI и Telegram</h3>
+            <ul class="service-list">
+              <li><strong data-ru="AI-ассистенты" data-en="AI assistants">AI-ассистенты</strong><span data-ru="Помощники для консультаций, ответов на вопросы и обработки обращений." data-en="Assistants for consultations, answering questions and handling inquiries.">Помощники для консультаций, ответов на вопросы и обработки обращений.</span></li>
+              <li><strong data-ru="Telegram-боты" data-en="Telegram bots">Telegram-боты</strong><span data-ru="Боты для приёма заявок, общения с клиентами и повседневных задач." data-en="Bots for receiving leads, communicating with customers and handling routine tasks.">Боты для приёма заявок, общения с клиентами и повседневных задач.</span></li>
+              <li><strong data-ru="Обработка и генерация текстов с AI" data-en="AI text processing and generation">Обработка и генерация текстов с AI</strong><span data-ru="Описания товаров, ответы, краткие пересказы и обработка текстовой информации." data-en="Product descriptions, replies, summaries and text processing.">Описания товаров, ответы, краткие пересказы и обработка текстовой информации.</span></li>
+              <li><strong data-ru="Автоматизация публикаций" data-en="Content publishing automation">Автоматизация публикаций</strong><span data-ru="Подготовка и отправка публикаций в поддерживаемые социальные сети и каналы." data-en="Preparing and publishing posts to supported social networks and channels.">Подготовка и отправка публикаций в поддерживаемые социальные сети и каналы.</span></li>
+            </ul>
+          </article>
 
-<section class="hero">
-  <div class="container">
-    <div class="tag">AI AUTOMATION · N8N · CHATBOTS</div>
-    <h1>
-      <span data-ru="Автоматизирую бизнес" data-en="I automate business">Автоматизирую бизнес</span><br>
-      <span class="gradient" data-ru="с помощью AI" data-en="with AI">с помощью AI</span>
-    </h1>
-    <p data-ru="Разрабатываю интеллектуальных чат-ботов, AI-ассистентов и автоматизации, которые помогают бизнесу экономить время, обрабатывать заявки и упрощать повседневные процессы."
-       data-en="I build intelligent chatbots, AI assistants and automations that help businesses save time, process leads and simplify everyday workflows.">
-      Разрабатываю интеллектуальных чат-ботов, AI-ассистентов и автоматизации, которые помогают бизнесу экономить время, обрабатывать заявки и упрощать повседневные процессы.
-    </p>
-    <a class="btn" href="#contact" data-ru="Обсудить проект →" data-en="Discuss a project →">Обсудить проект →</a>
-    <a class="btn secondary" href="#projects" data-ru="Мои проекты" data-en="My projects">Мои проекты</a>
-    <div class="hero-note" data-ru="Удалённая работа с клиентами по всему миру"
-         data-en="Working remotely with clients worldwide">
-      Удалённая работа с клиентами по всему миру
-    </div>
-  </div>
-</section>
+          <article class="service-group">
+            <h3 data-ru="Автоматизация процессов" data-en="Workflow automation">Автоматизация процессов</h3>
+            <ul class="service-list">
+              <li><strong data-ru="Автоматизация через n8n" data-en="n8n automation">Автоматизация через n8n</strong><span data-ru="Создание workflow, обработка данных и передача информации между сервисами." data-en="Building workflows, processing data and transferring information between services.">Создание workflow, обработка данных и передача информации между сервисами.</span></li>
+              <li><strong data-ru="Автоматический сбор заявок" data-en="Automated lead collection">Автоматический сбор заявок</strong><span data-ru="Получение обращений с сайтов, форм и мессенджеров с сохранением данных." data-en="Collecting inquiries from websites, forms and messengers and saving the data.">Получение обращений с сайтов, форм и мессенджеров с сохранением данных.</span></li>
+              <li><strong data-ru="Распределение заявок между менеджерами" data-en="Lead assignment">Распределение заявок между менеджерами</strong><span data-ru="Назначение ответственных сотрудников с учётом правил и текущей нагрузки." data-en="Assigning responsible employees based on rules and current workload.">Назначение ответственных сотрудников с учётом правил и текущей нагрузки.</span></li>
+              <li><strong data-ru="Автоматизация обработки заказов" data-en="Order processing automation">Автоматизация обработки заказов</strong><span data-ru="Сохранение заказов, обновление статусов и передача информации сотрудникам." data-en="Saving orders, updating statuses and notifying the responsible team.">Сохранение заказов, обновление статусов и передача информации сотрудникам.</span></li>
+            </ul>
+          </article>
 
-<section id="services">
-  <div class="container">
-    <h2 class="section-title" data-ru="Мои услуги" data-en="My services">Мои услуги</h2>
-    <p class="section-desc" data-ru="Автоматизация задач, которые отнимают время у вашего бизнеса"
-       data-en="Automating tasks that take time away from your business">
-      Автоматизация задач, которые отнимают время у вашего бизнеса
-    </p>
-    <div class="grid">
-      <div class="card reveal">
-        <div class="icon">🤖</div>
-        <h3 data-ru="AI-чат-боты" data-en="AI chatbots">AI-чат-боты</h3>
-        <p data-ru="Telegram-боты и AI-ассистенты для общения с клиентами, ответов на вопросы и обработки запросов."
-           data-en="Telegram bots and AI assistants for customer communication, answering questions and handling requests.">
-          Telegram-боты и AI-ассистенты для общения с клиентами, ответов на вопросы и обработки запросов.
-        </p>
-      </div>
-      <div class="card reveal">
-        <div class="icon">⚙️</div>
-        <h3 data-ru="Автоматизация через n8n" data-en="n8n automation">Автоматизация через n8n</h3>
-        <p data-ru="Создание workflow, которые соединяют сервисы и выполняют повторяющиеся задачи автоматически."
-           data-en="Building workflows that connect services and automate repetitive tasks.">
-          Создание workflow, которые соединяют сервисы и выполняют повторяющиеся задачи автоматически.
-        </p>
-      </div>
-      <div class="card reveal">
-        <div class="icon">📥</div>
-        <h3 data-ru="Сбор заявок и заказов" data-en="Lead and order processing">Сбор заявок и заказов</h3>
-        <p data-ru="Приём обращений, обработка данных, уведомления и передача заявок в нужные сервисы."
-           data-en="Receiving inquiries, processing data, sending notifications and forwarding leads to the right services.">
-          Приём обращений, обработка данных, уведомления и передача заявок в нужные сервисы.
-        </p>
-      </div>
-      <div class="card reveal">
-        <div class="icon">🔗</div>
-        <h3 data-ru="Интеграции сервисов" data-en="Service integrations">Интеграции сервисов</h3>
-        <p data-ru="Связь Google Sheets, Airtable, CRM и других платформ через API и Webhook."
-           data-en="Connecting Google Sheets, Airtable, CRMs and other platforms using APIs and webhooks.">
-          Связь Google Sheets, Airtable, CRM и других платформ через API и Webhook.
-        </p>
-      </div>
-      <div class="card reveal">
-        <div class="icon">👥</div>
-        <h3 data-ru="Распределение заявок" data-en="Lead distribution">Распределение заявок</h3>
-        <p data-ru="Автоматическое распределение обращений между менеджерами по заданным правилам."
-           data-en="Automatically assigning incoming leads to managers based on defined rules.">
-          Автоматическое распределение обращений между менеджерами по заданным правилам.
-        </p>
-      </div>
-      <div class="card reveal">
-        <div class="icon">🏢</div>
-        <h3 data-ru="Автоматизация бизнеса" data-en="Business automation">Автоматизация бизнеса</h3>
-        <p data-ru="Настройка процессов для магазинов, онлайн-школ и компаний с учётом их задач."
-           data-en="Workflow automation for shops, online schools and companies based on their needs.">
-          Настройка процессов для магазинов, онлайн-школ и компаний с учётом их задач.
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
+          <article class="service-group">
+            <h3 data-ru="Данные и интеграции" data-en="Data and integrations">Данные и интеграции</h3>
+            <ul class="service-list">
+              <li><strong data-ru="Интеграции сервисов" data-en="Service integrations">Интеграции сервисов</strong><span data-ru="Подключение Google Sheets, Airtable, CRM, Webhook и других инструментов." data-en="Connecting Google Sheets, Airtable, CRMs, webhooks and other tools.">Подключение Google Sheets, Airtable, CRM, Webhook и других инструментов.</span></li>
+              <li><strong data-ru="Автоматизация Google Sheets" data-en="Google Sheets automation">Автоматизация Google Sheets</strong><span data-ru="Добавление, обновление, поиск и обработка данных в таблицах." data-en="Adding, updating, searching and processing spreadsheet data.">Добавление, обновление, поиск и обработка данных в таблицах.</span></li>
+              <li><strong data-ru="Синхронизация данных" data-en="Data synchronization">Синхронизация данных</strong><span data-ru="Передача и обновление информации между таблицами, CRM и платформами." data-en="Transferring and updating information between spreadsheets, CRMs and platforms.">Передача и обновление информации между таблицами, CRM и платформами.</span></li>
+              <li><strong data-ru="Уведомления и оповещения" data-en="Notifications">Уведомления и оповещения</strong><span data-ru="Сообщения о новых заявках, заказах, событиях и изменениях." data-en="Alerts about new leads, orders, events and changes.">Сообщения о новых заявках, заказах, событиях и изменениях.</span></li>
+            </ul>
+          </article>
 
-<section id="projects">
-  <div class="container">
-    <h2 class="section-title" data-ru="Мои проекты" data-en="My projects">Мои проекты</h2>
-    <p class="section-desc" data-ru="Практические решения, созданные в рамках обучения и самостоятельной практики"
-       data-en="Practical solutions built during training and independent practice">
-      Практические решения, созданные в рамках обучения и самостоятельной практики
-    </p>
-
-    <div class="grid">
-
-      <div class="card reveal">
-        <div class="icon">💬</div>
-        <h3>Telegram AI Assistant</h3>
-        <p data-ru="AI-ассистент в Telegram для автоматического общения с клиентами. Помогает отвечать на вопросы и предоставлять информацию на основе заданных инструкций."
-           data-en="A Telegram AI assistant for automated customer communication. It helps answer questions and provide information based on configured instructions.">
-          AI-ассистент в Telegram для автоматического общения с клиентами. Помогает отвечать на вопросы и предоставлять информацию на основе заданных инструкций.
-        </p>
-        <p><strong data-ru="Что реализовано:" data-en="Implemented:">Что реализовано:</strong></p>
-        <ul class="project-list">
-          <li data-ru="Приём сообщений от пользователей" data-en="Receiving user messages">Приём сообщений от пользователей</li>
-          <li data-ru="Обработка запросов с помощью AI" data-en="Processing requests with AI">Обработка запросов с помощью AI</li>
-          <li data-ru="Формирование ответов клиентам" data-en="Generating customer responses">Формирование ответов клиентам</li>
-          <li data-ru="Интеграция AI-модели с Telegram" data-en="Integrating an AI model with Telegram">Интеграция AI-модели с Telegram</li>
-        </ul>
-        <div class="pills">
-          <span class="pill">n8n</span><span class="pill">Telegram</span><span class="pill">AI</span>
+          <article class="service-group">
+            <h3 data-ru="Контент и коммуникации" data-en="Content and communication">Контент и коммуникации</h3>
+            <ul class="service-list">
+              <li><strong data-ru="Автоматизация электронной почты" data-en="Email automation">Автоматизация электронной почты</strong><span data-ru="Отправка писем, подтверждений и обработка входящих сообщений." data-en="Sending emails and confirmations, and processing incoming messages.">Отправка писем, подтверждений и обработка входящих сообщений.</span></li>
+              <li><strong data-ru="Мониторинг сайтов и новостей" data-en="Website and news monitoring">Мониторинг сайтов и новостей</strong><span data-ru="Отслеживание новых материалов через RSS и другие доступные источники." data-en="Tracking new content through RSS and other available sources.">Отслеживание новых материалов через RSS и другие доступные источники.</span></li>
+            </ul>
+          </article>
         </div>
       </div>
+    </section>
 
-      <div class="card reveal">
-        <div class="icon">📥</div>
-        <h3>Lead Automation</h3>
-        <p data-ru="Система сбора клиентских заявок. При получении POST-запроса через Webhook данные обрабатываются и передаются в Google Sheets."
-           data-en="A lead collection system. When a POST request arrives through a webhook, the data is processed and sent to Google Sheets.">
-          Система сбора клиентских заявок. При получении POST-запроса через Webhook данные обрабатываются и передаются в Google Sheets.
-        </p>
-        <p><strong data-ru="Что реализовано:" data-en="Implemented:">Что реализовано:</strong></p>
-        <ul class="project-list">
-          <li data-ru="Приём заявок через Webhook" data-en="Receiving leads through a webhook">Приём заявок через Webhook</li>
-          <li data-ru="Подготовка и обработка данных" data-en="Preparing and processing data">Подготовка и обработка данных</li>
-          <li data-ru="Автоматическая запись в таблицу" data-en="Automatically saving data to a spreadsheet">Автоматическая запись в таблицу</li>
-        </ul>
-        <div class="pills">
-          <span class="pill">n8n</span><span class="pill">Webhook</span><span class="pill">Google Sheets</span>
+    <section id="projects">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker" data-ru="Практические решения" data-en="Selected work">Практические решения</p>
+          <div>
+            <h2 data-ru="Проекты" data-en="Projects">Проекты</h2>
+            <p class="section-intro"
+               data-ru="Примеры автоматизаций и AI-инструментов: что решают, как устроены и какие задачи выполняют."
+               data-en="Examples of automations and AI tools: the problems they solve, how they work and what they do.">
+              Примеры автоматизаций и AI-инструментов: что решают, как устроены и какие задачи выполняют.
+            </p>
+          </div>
+        </div>
+
+        <div class="projects">
+          <article class="project">
+            <div class="project-media">
+              <img src="assets/florist-telegram.webp" alt="Фрагмент переписки Telegram с AI-ассистентом цветочного магазина" loading="lazy">
+            </div>
+            <div class="project-content">
+              <p class="project-number">01 / AI ASSISTANT</p>
+              <h3>AI Florist Assistant</h3>
+              <p data-ru="AI-менеджер цветочного магазина в Telegram. Ассистент ведёт диалог с покупателем, помогает определиться с букетом и собирает информацию, необходимую для подготовки заказа."
+                 data-en="An AI flower shop manager in Telegram. The assistant talks to customers, helps them choose a bouquet and collects the information needed to prepare an order.">
+                AI-менеджер цветочного магазина в Telegram. Ассистент ведёт диалог с покупателем, помогает определиться с букетом и собирает информацию, необходимую для подготовки заказа.
+              </p>
+              <h4 data-ru="Основные возможности" data-en="Main capabilities">Основные возможности</h4>
+              <ul>
+                <li data-ru="Консультация по выбору цветов и букетов." data-en="Consulting customers on flowers and bouquets.">Консультация по выбору цветов и букетов.</li>
+                <li data-ru="Подбор цветов под повод и предпочтения покупателя." data-en="Suggesting flowers based on the occasion and customer preferences.">Подбор цветов под повод и предпочтения покупателя.</li>
+                <li data-ru="Ответы на вопросы о доставке, условиях заказа и скидках." data-en="Answering questions about delivery, ordering and discounts.">Ответы на вопросы о доставке, условиях заказа и скидках.</li>
+                <li data-ru="Сбор данных для оформления заказа и поддержание контекста разговора." data-en="Collecting order details and maintaining conversation context.">Сбор данных для оформления заказа и поддержание контекста разговора.</li>
+              </ul>
+              <h4 data-ru="Возможное развитие" data-en="Possible extensions">Возможное развитие</h4>
+              <ul>
+                <li data-ru="Автоматическое формирование заявки после согласования букета." data-en="Automatically creating an order after the bouquet is confirmed.">Автоматическое формирование заявки после согласования букета.</li>
+                <li data-ru="Уведомление менеджера о новом заказе." data-en="Notifying a manager about a new order.">Уведомление менеджера о новом заказе.</li>
+                <li data-ru="Сохранение истории обращений и предпочтений постоянных клиентов." data-en="Saving customer history and preferences for returning customers.">Сохранение истории обращений и предпочтений постоянных клиентов.</li>
+                <li data-ru="Подключение CRM или Google Sheets для учёта заказов." data-en="Connecting a CRM or Google Sheets to manage orders.">Подключение CRM или Google Sheets для учёта заказов.</li>
+              </ul>
+              <p class="project-note" data-ru="На скриншоте — пример диалога с разработанным ассистентом. Telegram-бот сейчас отключён; перечисленные дополнительные функции обозначены как варианты дальнейшего развития."
+                 data-en="The screenshot shows an example conversation with the developed assistant. The Telegram bot is currently inactive; the additional features listed are possible future extensions.">
+                На скриншоте — пример диалога с разработанным ассистентом. Telegram-бот сейчас отключён; перечисленные дополнительные функции обозначены как варианты дальнейшего развития.
+              </p>
+              <div class="tags"><span>Telegram</span><span>n8n</span><span>AI / LLM</span></div>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="project-media">
+              <div class="project-gallery">
+                <img src="assets/lead-distribution-n8n.webp" alt="Workflow n8n для автоматического распределения заявок" loading="lazy">
+                <img src="assets/lead-distribution-airtable.webp" alt="Таблица Airtable с заявками и назначенными менеджерами" loading="lazy">
+                <p class="gallery-caption" data-ru="Схема workflow n8n и таблица Airtable с тестовыми записями."
+                   data-en="The n8n workflow and Airtable table with test records.">
+                  Схема workflow n8n и таблица Airtable с тестовыми записями.
+                </p>
+              </div>
+            </div>
+            <div class="project-content">
+              <p class="project-number">02 / WORKFLOW AUTOMATION</p>
+              <h3>Smart Lead Distribution</h3>
+              <p data-ru="Система автоматического распределения входящих заявок между менеджерами. При выборе ответственного учитывается текущая нагрузка сотрудников и город клиента."
+                 data-en="A system that automatically assigns incoming leads to managers. The assignment takes into account each manager's current workload and the customer's city.">
+                Система автоматического распределения входящих заявок между менеджерами. При выборе ответственного учитывается текущая нагрузка сотрудников и город клиента.
+              </p>
+              <h4 data-ru="Как работает система" data-en="How the system works">Как работает система</h4>
+              <ul>
+                <li data-ru="Получает новую заявку через Webhook." data-en="Receives a new lead through a webhook.">Получает новую заявку через Webhook.</li>
+                <li data-ru="Обрабатывает имя и город клиента." data-en="Processes the customer's name and city.">Обрабатывает имя и город клиента.</li>
+                <li data-ru="Получает список менеджеров из Airtable." data-en="Retrieves the manager list from Airtable.">Получает список менеджеров из Airtable.</li>
+                <li data-ru="Сравнивает текущую нагрузку и выбирает менеджера с минимальным количеством заявок; при равной нагрузке учитывает город." data-en="Compares workloads and selects a manager with the fewest leads; when workloads are equal, the customer's city is taken into account.">Сравнивает текущую нагрузку и выбирает менеджера с минимальным количеством заявок; при равной нагрузке учитывает город.</li>
+                <li data-ru="Создаёт запись о заявке и обновляет нагрузку выбранного менеджера." data-en="Creates a lead record and updates the selected manager's workload.">Создаёт запись о заявке и обновляет нагрузку выбранного менеджера.</li>
+              </ul>
+              <h4 data-ru="Результат" data-en="Outcome">Результат</h4>
+              <p data-ru="Автоматизация сокращает ручное назначение обращений, помогает равномернее распределять нагрузку и хранить данные о заявках в Airtable."
+                 data-en="The automation reduces manual lead assignment, helps distribute workload more evenly and stores lead information in Airtable.">
+                Автоматизация сокращает ручное назначение обращений, помогает равномернее распределять нагрузку и хранить данные о заявках в Airtable.
+              </p>
+              <p class="project-note" data-ru="Тестирование входящей заявки проводилось ручным POST-запросом. Удобная клиентская форма — следующий этап развития проекта, она пока не реализована."
+                 data-en="Incoming leads were tested using a manual POST request. A convenient customer-facing form is the next development step and has not been implemented yet.">
+                Тестирование входящей заявки проводилось ручным POST-запросом. Удобная клиентская форма — следующий этап развития проекта, она пока не реализована.
+              </p>
+              <div class="tags"><span>n8n</span><span>Airtable</span><span>Webhook</span></div>
+            </div>
+          </article>
         </div>
       </div>
+    </section>
 
-      <div class="card reveal">
-        <div class="icon">📈</div>
-        <h3>Manager Analytics</h3>
-        <p data-ru="Учебная система аналитики для оценки эффективности менеджеров на основе данных о заявках и заказах."
-           data-en="A learning project for evaluating manager performance using lead and order data.">
-          Учебная система аналитики для оценки эффективности менеджеров на основе данных о заявках и заказах.
-        </p>
-        <p><strong data-ru="Что реализовано:" data-en="Implemented:">Что реализовано:</strong></p>
-        <ul class="project-list">
-          <li data-ru="Обработка данных о заявках и заказах" data-en="Processing leads and orders">Обработка данных о заявках и заказах</li>
-          <li data-ru="Расчёт общей суммы продаж" data-en="Calculating total sales">Расчёт общей суммы продаж</li>
-          <li data-ru="Расчёт конверсии по менеджерам" data-en="Calculating manager conversion rates">Расчёт конверсии по менеджерам</li>
-          <li data-ru="Сравнение результатов менеджеров" data-en="Comparing manager results">Сравнение результатов менеджеров</li>
-        </ul>
-        <div class="pills">
-          <span class="pill">n8n</span><span class="pill">Airtable</span><span class="pill">Analytics</span>
+    <section id="process">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker" data-ru="Порядок взаимодействия" data-en="Working process">Порядок взаимодействия</p>
+          <div>
+            <h2 data-ru="Как проходит работа" data-en="How the work is done">Как проходит работа</h2>
+            <p class="section-intro"
+               data-ru="Понятный процесс — от обсуждения задачи до передачи готового решения."
+               data-en="A clear process — from discussing the task to delivering the finished solution.">
+              Понятный процесс — от обсуждения задачи до передачи готового решения.
+            </p>
+          </div>
+        </div>
+        <div class="workflow">
+          <article class="workflow-step">
+            <b>01</b>
+            <h3 data-ru="Обсуждение задачи" data-en="Discussing the task">Обсуждение задачи</h3>
+            <p data-ru="Вы рассказываете, какие процессы хотите автоматизировать и с какими трудностями сталкиваетесь."
+               data-en="You explain which processes you want to automate and what difficulties you face.">
+              Вы рассказываете, какие процессы хотите автоматизировать и с какими трудностями сталкиваетесь.
+            </p>
+          </article>
+          <article class="workflow-step">
+            <b>02</b>
+            <h3 data-ru="Подбор решения" data-en="Selecting a solution">Подбор решения</h3>
+            <p data-ru="Я изучаю задачу, предлагаю подходящий вариант автоматизации и согласовываю этапы работы."
+               data-en="I review the task, suggest a suitable automation approach and agree on the stages of work.">
+              Я изучаю задачу, предлагаю подходящий вариант автоматизации и согласовываю этапы работы.
+            </p>
+          </article>
+          <article class="workflow-step">
+            <b>03</b>
+            <h3 data-ru="Разработка" data-en="Development">Разработка</h3>
+            <p data-ru="Создаю автоматизацию в n8n, подключаю необходимые сервисы и настраиваю логику работы."
+               data-en="I build the automation in n8n, connect the required services and configure the workflow logic.">
+              Создаю автоматизацию в n8n, подключаю необходимые сервисы и настраиваю логику работы.
+            </p>
+          </article>
+          <article class="workflow-step">
+            <b>04</b>
+            <h3 data-ru="Тестирование и запуск" data-en="Testing and launch">Тестирование и запуск</h3>
+            <p data-ru="Проверяю работу системы, исправляю ошибки и передаю готовое решение."
+               data-en="I test the system, fix issues and deliver the finished solution.">
+              Проверяю работу системы, исправляю ошибки и передаю готовое решение.
+            </p>
+          </article>
         </div>
       </div>
+    </section>
 
-    </div>
-  </div>
-</section>
-
-<section id="about">
-  <div class="container">
-    <h2 class="section-title" data-ru="Обо мне" data-en="About me">Обо мне</h2>
-    <p class="about"
-       data-ru="Я — AI Automation Developer. Изучаю и применяю инструменты автоматизации бизнес-процессов, разрабатываю чат-ботов и AI-ассистентов. Мне интересно находить задачи, которые можно упростить с помощью технологий, и создавать для них понятные и практичные решения. Открыт к удалённому сотрудничеству с клиентами по всему миру."
-       data-en="I am an AI Automation Developer. I work with business automation tools, build chatbots and AI assistants. I enjoy finding tasks that can be simplified with technology and creating practical solutions. I am open to remote collaboration with clients worldwide.">
-      Я — AI Automation Developer. Изучаю и применяю инструменты автоматизации бизнес-процессов, разрабатываю чат-ботов и AI-ассистентов. Мне интересно находить задачи, которые можно упростить с помощью технологий, и создавать для них понятные и практичные решения. Открыт к удалённому сотрудничеству с клиентами по всему миру.
-    </p>
-  </div>
-</section>
-
-<section id="skills">
-  <div class="container">
-    <h2 class="section-title" data-ru="Мои навыки" data-en="My skills">Мои навыки</h2>
-    <p class="section-desc" data-ru="Инструменты и технологии, с которыми я работаю"
-       data-en="Tools and technologies I work with">
-      Инструменты и технологии, с которыми я работаю
-    </p>
-    <div class="grid">
-      <div class="skill-card reveal">
-        <h3>n8n</h3>
-        <p data-ru="Создание автоматизаций и workflow." data-en="Building automations and workflows.">Создание автоматизаций и workflow.</p>
+    <section class="contact-section" id="contact">
+      <div class="container contact-layout">
+        <div>
+          <p class="section-kicker" data-ru="Связаться" data-en="Get in touch">Связаться</p>
+          <h2 data-ru="Есть задача по автоматизации?" data-en="Have a process to automate?">Есть задача по автоматизации?</h2>
+          <p data-ru="Расскажите о своей задаче — обсудим возможное решение и подберём подходящий вариант автоматизации."
+             data-en="Tell me about your task — we will discuss a possible solution and find an automation approach that fits.">
+            Расскажите о своей задаче — обсудим возможное решение и подберём подходящий вариант автоматизации.
+          </p>
+          <a class="button" href="https://t.me/kisamirl" target="_blank" rel="noopener noreferrer"
+             data-ru="Связаться со мной" data-en="Contact me">Связаться со мной</a>
+        </div>
+        <div class="contact-list">
+          <a href="https://t.me/kisamirl" target="_blank" rel="noopener noreferrer"><span>Telegram</span><span>@kisamirl</span></a>
+          <a href="mailto:kirsavel877@gmail.com"><span>Email</span><span>kirsavel877@gmail.com</span></a>
+          <a href="https://vk.com/kmironov5" target="_blank" rel="noopener noreferrer"><span>ВКонтакте</span><span>vk.com/kmironov5</span></a>
+        </div>
       </div>
-      <div class="skill-card reveal">
-        <h3>Telegram Bots</h3>
-        <p data-ru="Создание и настройка Telegram-ботов." data-en="Creating and configuring Telegram bots.">Создание и настройка Telegram-ботов.</p>
-      </div>
-      <div class="skill-card reveal">
-        <h3>AI / LLM</h3>
-        <p data-ru="Подключение языковых моделей и AI-ассистентов." data-en="Integrating language models and AI assistants.">Подключение языковых моделей и AI-ассистентов.</p>
-      </div>
-      <div class="skill-card reveal">
-        <h3>Google Sheets</h3>
-        <p data-ru="Автоматическая обработка и запись данных." data-en="Automated data processing and storage.">Автоматическая обработка и запись данных.</p>
-      </div>
-      <div class="skill-card reveal">
-        <h3>Airtable</h3>
-        <p data-ru="Работа с базами данных и записями." data-en="Working with databases and records.">Работа с базами данных и записями.</p>
-      </div>
-      <div class="skill-card reveal">
-        <h3>API / Webhooks</h3>
-        <p data-ru="Интеграция сервисов и обмен данными." data-en="Service integrations and data exchange.">Интеграция сервисов и обмен данными.</p>
-      </div>
-    </div>
-  </div>
-</section>
+    </section>
+  </main>
 
-<section id="advantages">
-  <div class="container">
-    <h2 class="section-title" data-ru="Почему стоит работать со мной" data-en="Why work with me">Почему стоит работать со мной</h2>
-    <p class="section-desc" data-ru="Внимание к задаче и практичный подход к автоматизации"
-       data-en="A practical approach and attention to your needs">
-      Внимание к задаче и практичный подход к автоматизации
-    </p>
-    <div class="advantages">
-      <div class="advantage reveal">
-        <div class="icon">🎯</div>
-        <h3 data-ru="Индивидуальный подход" data-en="Tailored approach">Индивидуальный подход</h3>
-        <p data-ru="Сначала разбираюсь в задаче и предлагаю решение под конкретные потребности."
-           data-en="I first understand the task and suggest a solution for your specific needs.">
-          Сначала разбираюсь в задаче и предлагаю решение под конкретные потребности.
-        </p>
-      </div>
-      <div class="advantage reveal">
-        <div class="icon">⚡</div>
-        <h3 data-ru="Меньше рутины" data-en="Less repetitive work">Меньше рутины</h3>
-        <p data-ru="Помогаю автоматизировать повторяющиеся процессы и освободить время."
-           data-en="I help automate repetitive processes and free up time.">
-          Помогаю автоматизировать повторяющиеся процессы и освободить время.
-        </p>
-      </div>
-      <div class="advantage reveal">
-        <div class="icon">🔗</div>
-        <h3 data-ru="Интеграция сервисов" data-en="Connected services">Интеграция сервисов</h3>
-        <p data-ru="Настраиваю обмен данными между используемыми платформами."
-           data-en="I configure data exchange between the platforms you use.">
-          Настраиваю обмен данными между используемыми платформами.
-        </p>
-      </div>
-      <div class="advantage reveal">
-        <div class="icon">🧪</div>
-        <h3 data-ru="Тестирование" data-en="Testing">Тестирование</h3>
-        <p data-ru="Проверяю сценарии работы и исправляю обнаруженные ошибки."
-           data-en="I test workflows and fix issues found during testing.">
-          Проверяю сценарии работы и исправляю обнаруженные ошибки.
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
+  <footer>
+    <div class="container">© 2026 AI Automation Developer</div>
+  </footer>
 
-<section id="process">
-  <div class="container">
-    <h2 class="section-title" data-ru="Как я работаю" data-en="How I work">Как я работаю</h2>
-    <p class="section-desc" data-ru="От обсуждения задачи до готового решения"
-       data-en="From discussing the task to delivering a solution">
-      От обсуждения задачи до готового решения
-    </p>
-    <div class="steps">
-      <div class="step">
-        <h3 data-ru="01. Обсуждение задачи" data-en="01. Understanding the task">01. Обсуждение задачи</h3>
-        <p data-ru="Изучаю потребности бизнеса и определяю, что можно автоматизировать."
-           data-en="I learn about your business needs and identify what can be automated.">
-          Изучаю потребности бизнеса и определяю, что можно автоматизировать.
-        </p>
-      </div>
-      <div class="step">
-        <h3 data-ru="02. Разработка" data-en="02. Development">02. Разработка</h3>
-        <p data-ru="Создаю бота или workflow, настраиваю интеграции и логику."
-           data-en="I build a bot or workflow and configure integrations and logic.">
-          Создаю бота или workflow, настраиваю интеграции и логику.
-        </p>
-      </div>
-      <div class="step">
-        <h3 data-ru="03. Тестирование" data-en="03. Testing">03. Тестирование</h3>
-        <p data-ru="Проверяю работу автоматизации и исправляю обнаруженные ошибки."
-           data-en="I test the automation and fix any issues found.">
-          Проверяю работу автоматизации и исправляю обнаруженные ошибки.
-        </p>
-      </div>
-      <div class="step">
-        <h3 data-ru="04. Передача решения" data-en="04. Delivery">04. Передача решения</h3>
-        <p data-ru="Передаю готовое решение и помогаю разобраться с настройками."
-           data-en="I deliver the solution and help you understand its configuration.">
-          Передаю готовое решение и помогаю разобраться с настройками.
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
+  <script>
+    const langButton = document.getElementById("langBtn");
+    let currentLanguage = "ru";
 
-<section id="pricing">
-  <div class="container">
-    <div class="price-box reveal">
-      <h3 data-ru="Стоимость рассчитывается индивидуально"
-          data-en="Pricing is discussed individually">
-        Стоимость рассчитывается индивидуально
-      </h3>
-      <p data-ru="Опишите вашу задачу — обсудим возможное решение и подберём подходящий вариант для вашего бизнеса."
-         data-en="Tell me about your task. We will discuss a solution and find an approach that fits your business.">
-        Опишите вашу задачу — обсудим возможное решение и подберём подходящий вариант для вашего бизнеса.
-      </p>
-      <a class="btn" href="#contact" data-ru="Обсудить задачу →" data-en="Discuss your task →">Обсудить задачу →</a>
-    </div>
-  </div>
-</section>
+    function setLanguage(language) {
+      currentLanguage = language;
+      document.documentElement.lang = language;
 
-<section class="contact" id="contact">
-  <div class="container">
-    <h2 class="section-title" data-ru="Есть задача?" data-en="Have a project?">Есть задача?</h2>
-    <p data-ru="Расскажите, что хотите автоматизировать. Обсудим вашу идею!"
-       data-en="Tell me what you would like to automate. Let's discuss your idea!">
-      Расскажите, что хотите автоматизировать. Обсудим вашу идею!
-    </p>
-    <div class="contact-links">
-      <a class="contact-link" href="https://t.me/kisamirl" target="_blank" rel="noopener noreferrer">✈ Telegram</a>
-      <a class="contact-link" href="mailto:kirsavel877@gmail.com">✉ Email</a>
-      <a class="contact-link" href="https://vk.com/kmironov5" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
-    </div>
-  </div>
-</section>
+      document.querySelectorAll("[data-ru][data-en]").forEach((element) => {
+        element.textContent = element.getAttribute("data-" + language);
+      });
 
-</main>
-
-<footer>
-  © 2026 AI Automation Developer. <span data-ru="Все права защищены." data-en="All rights reserved.">Все права защищены.</span>
-</footer>
-
-<script>
-const langBtn = document.getElementById("langBtn");
-let currentLang = "ru";
-
-function setLanguage(lang) {
-  currentLang = lang;
-  document.documentElement.lang = lang;
-
-  document.querySelectorAll("[data-ru][data-en]").forEach(element => {
-    element.textContent = element.getAttribute("data-" + lang);
-  });
-
-  langBtn.textContent = lang === "ru" ? "EN" : "RU";
-  document.title = lang === "ru"
-    ? "AI Automation Developer | n8n & AI"
-    : "AI Automation Developer | n8n & AI";
-}
-
-langBtn.addEventListener("click", () => {
-  setLanguage(currentLang === "ru" ? "en" : "ru");
-});
-
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-      observer.unobserve(entry.target);
+      langButton.textContent = language === "ru" ? "EN" : "RU";
+      document.title = language === "ru"
+        ? "AI Automation Developer — Автоматизация бизнес-процессов"
+        : "AI Automation Developer — Business Process Automation";
     }
-  });
-}, { threshold: 0.12 });
 
-document.querySelectorAll(".reveal").forEach(element => {
-  observer.observe(element);
-});
-</script>
-
+    langButton.addEventListener("click", () => {
+      setLanguage(currentLanguage === "ru" ? "en" : "ru");
+    });
+  </script>
 </body>
 </html>
